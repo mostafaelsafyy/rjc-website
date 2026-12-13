@@ -1,0 +1,40 @@
+.picture {
+  position: relative;
+  padding: var(--section) var(--margin) 32px;
+}
+
+.list {
+  padding-inline: var(--margin);
+}
+
+/* On the sand pages the title stands in a band of its department's colour */
+@media (width < 1000px) {
+  :global([data-theme='main']) .picture {
+    padding-block: 28px;
+  }
+}
+
+@media (width >= 1000px) {
+  .halves {
+    --edge: max(var(--margin), (100vw - 1760px) / 2 + var(--margin));
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--gutter);
+  }
+
+  .picture {
+    overflow: clip;
+    padding: var(--section) 0 0 var(--edge);
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    padding: var(--section) var(--edge) var(--section) 0;
+  }
+
+  .list > ul {
+    flex: 1;
+  }
+}

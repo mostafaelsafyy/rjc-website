@@ -1,0 +1,107 @@
+.opening {
+  overflow: clip;
+}
+
+.words {
+  position: relative;
+  z-index: 1;
+  padding-block: var(--opening);
+}
+
+.name,
+.text {
+  grid-column: 1 / -1;
+}
+
+.name {
+  padding-bottom: 0.12em;
+}
+
+.text {
+  padding-top: 20px;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.text p {
+  max-width: 40ch;
+  margin-bottom: 28px;
+}
+
+.picture {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.picture > div,
+.picture :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.picture :is(img, video) {
+  object-fit: cover;
+  object-position: 76.19% 50%; /* the square cut for phones is taken from here, see encode.py */
+}
+
+/* The picture has the colour of the page, so on a phone its top and bottom melt into it */
+@media (width < 1000px) {
+  .picture :is(img, video) {
+    mask-image: linear-gradient(transparent, #000 14%, #000 84%, transparent);
+  }
+}
+
+/* The clients stand under the team, on the same margins */
+.team {
+  padding-bottom: 8px;
+}
+
+@media (width >= 760px) {
+  .text {
+    grid-column: 1 / span 6;
+  }
+
+  .picture {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* The film fills the screen and the words stand on it */
+@media (width >= 1000px) {
+  .words {
+    grid-template-rows: 1fr max-content;
+    pointer-events: none;
+  }
+
+  .words > * {
+    pointer-events: auto;
+  }
+
+  .text {
+    grid-column: 1 / span 4;
+    padding-top: 0;
+  }
+
+  .name {
+    align-self: end;
+    grid-column: 1 / span 11;
+    grid-row: 2;
+    padding-bottom: 0.14em; /* room for the g in Marketing, so all three names share a line */
+  }
+
+  .opening > .picture {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .picture :is(img, video) {
+    object-position: 78% 50%;
+  }
+
+  .team {
+    padding-bottom: var(--section);
+  }
+}

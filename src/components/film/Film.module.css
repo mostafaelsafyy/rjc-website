@@ -1,0 +1,40 @@
+.film {
+  opacity: 0;
+}
+
+.film[data-started='true'] {
+  opacity: 1;
+}
+
+.pause {
+  position: absolute;
+  right: max(var(--margin), (100vw - 1760px) / 2 + var(--margin));
+  bottom: var(--margin);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid currentColor;
+  background: var(--bg);
+  padding: 0;
+  cursor: pointer;
+}
+
+.pause svg {
+  width: 12px;
+  height: 12px;
+}
+
+.pause:hover {
+  background: var(--fg);
+  color: var(--on-fg);
+}
+
+/* Nothing plays, so there is nothing to pause */
+@media (prefers-reduced-motion: reduce) {
+  .film,
+  .pause {
+    display: none;
+  }
+}

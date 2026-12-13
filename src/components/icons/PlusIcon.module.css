@@ -1,0 +1,41 @@
+.plus {
+  --size: 22px;
+  --weight: 3px;
+
+  position: relative;
+  flex: none;
+  display: inline-block;
+  width: var(--size);
+  height: var(--size);
+}
+
+.plus::before,
+.plus::after {
+  content: '';
+  position: absolute;
+  top: calc((var(--size) - var(--weight)) / 2);
+  left: 0;
+  width: 100%;
+  height: var(--weight);
+  background: currentColor;
+  transition: transform var(--medium) var(--ease);
+}
+
+.plus::after {
+  transform: rotate(90deg);
+}
+
+.plus[data-open='true']::before {
+  transform: rotate(180deg);
+}
+
+.plus[data-open='true']::after {
+  transform: rotate(180deg);
+}
+
+@media (forced-colors: active) {
+  .plus::before,
+  .plus::after {
+    background: CanvasText;
+  }
+}

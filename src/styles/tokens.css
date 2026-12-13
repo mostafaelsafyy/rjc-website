@@ -1,0 +1,80 @@
+/* RJ Cloud design tokens. Phone first, then 760px, then 1000px where every section is one screen. */
+:root {
+  /* Colour */
+  --sand: #e4eef0;
+  --mirage: #16232a;
+  --green: #075056;
+  --orange: #d46739;
+  --mist: #cbd9dd; /* the dimmed logo pieces on sand */
+
+  /* A department and its colour */
+  --heor: var(--green);
+  --tech: var(--mirage);
+  --marketing: var(--orange);
+
+  /* Type: one family, two weights */
+  --font-text: var(--font-inter), 'Helvetica Neue', Arial, sans-serif;
+  --font-display: var(--font-inter-tight), 'Helvetica Neue', Arial, sans-serif;
+
+  /* Sizes. cqw is 1% of the twelve columns, so the biggest type always fits the grid */
+  --text-name: 22.4cqw;
+  --text-giant: 17.6cqw;
+  --text-headline: 48px;
+  --text-title: 26px;
+  --text-lead: 18px;
+  --text-body: 16px;
+
+  /* Grid: 4 columns on a phone, 12 above it */
+  --columns: 4;
+  --gutter: 16px;
+  --margin: 20px;
+
+  /* Space above the first section, and above every one after it */
+  --opening: 40px;
+  --section: 80px;
+
+  /* Space between a rule and the text under it */
+  --under-rule: 20px;
+
+  /* The header stays at the top, so a section is one window minus the header */
+  --header: 64px;
+
+  /* Motion: one curve, three speeds */
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --fast: 0.2s;
+  --medium: 0.5s;
+  --slow: 0.95s;
+}
+
+@media (width >= 760px) {
+  :root {
+    --text-name: 21.5cqw;
+    --text-giant: 9.9cqw;
+    --text-headline: 56px;
+    --text-title: 32px;
+    --text-lead: 20px;
+
+    --columns: 12;
+    --gutter: 24px;
+    --margin: 40px;
+    --opening: 64px;
+    --section: 112px;
+  }
+}
+
+/* Every section fills the window from here, so sizes follow its height (svh) as well as its width */
+@media (width >= 1000px) {
+  :root {
+    --text-name: min(14.5cqw, 26svh);
+    --text-giant: min(6.5cqw, 11.5svh);
+    --text-headline: clamp(34px, min(3.3vw, 6svh), 60px);
+    --text-title: clamp(21px, min(1.7vw, 3.2svh), 28px);
+    --text-lead: clamp(17px, 1.2vw, 20px);
+
+    --opening: clamp(24px, 5.5svh, 56px);
+    --section: clamp(24px, 5.5svh, 56px);
+    --under-rule: clamp(8px, 6svh - 32px, 20px);
+
+    --footer: 124px;
+  }
+}

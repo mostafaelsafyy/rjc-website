@@ -1,0 +1,99 @@
+/* RJ Cloud brand tokens v6 (Swiss type; Mirage, Burnt Orange, Deep Sea Green, Wild Sand). Same variable names as v1.1, new values, so the app should only need this file swapped.
+   New: --rjc-mirage, --rjc-orange, --rjc-green, --rjc-sand, --rjc-font-display. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Inter+Tight:wght@700&display=swap');
+
+:root {
+  /* Brand */
+  --rjc-primary: #16232A;        /* Mirage: wordmark, headings */
+  --rjc-on-primary: #E4EEF0;     /* Wild Sand: all text on colour */
+  --rjc-accent: #A14721;         /* Orange, dark enough for text */
+  /* The four brand colours, exactly as chosen */
+  --rjc-mirage: #16232A;         /* the page inside Tech, and all text and buttons on sand */
+  --rjc-orange: #D46739;         /* the page inside Marketing. Text on it is Wild Sand and always bold (contrast 3.1 to 1) */
+  --rjc-green: #075056;          /* the page inside HEOR. Not on Mirage: too close to see */
+  --rjc-sand: #E4EEF0;           /* the page everywhere outside a department, and all text on colour */
+  /* Neutrals */
+  --rjc-bg: #E4EEF0;             /* Wild Sand */
+  --rjc-surface: #FFFFFF;        /* Card */
+  --rjc-surface-2: #D8E5E8;      /* Mist (inset, ring track) */
+  --rjc-border: #BFD0D4;         /* Hairline */
+  --rjc-text: #16232A;           /* Ink */
+  --rjc-text-muted: #54666F;     /* Slate */
+  /* Status */
+  --rjc-success: #0F7144;        /* On track */
+  --rjc-warning: #925507;        /* Near limit */
+  --rjc-danger: #B42318;         /* Overdue / over budget */
+  /* Departments */
+  --rjc-tech: #16232A;           /* TECH: Mirage */
+  --rjc-heor: #075056;           /* HEOR: Deep Sea Green */
+  --rjc-mrkt: #A14721;           /* Marketing: orange, dark enough for text */
+  /* Tag backgrounds */
+  --rjc-tech-tint: #DDE3E6; --rjc-heor-tint: #DCEAEA; --rjc-mrkt-tint: #F9EAE3; --rjc-success-tint: #E7F2EC; --rjc-warning-tint: #F6EEE2; --rjc-danger-tint: #FBE9E7;
+
+  /* Type */
+  --rjc-font: 'Inter', 'Helvetica Neue', Arial, sans-serif;            /* text: Regular 400, Bold 700 for emphasis */
+  --rjc-font-display: 'Inter Tight', 'Helvetica Neue', Arial, sans-serif;   /* headlines: Bold 700 only */
+  --rjc-track-display: -0.03em; --rjc-track-giant: -0.04em;   /* the bigger the type, the tighter */
+  --rjc-num: tabular-nums;       /* font-variant-numeric for all figures */
+
+  /* Shape */
+  --rjc-radius-sm: 0px;          /* chips, tags, inputs (inner) */
+  --rjc-radius-md: 0px;          /* cards, buttons, inputs */
+  --rjc-radius-lg: 0px;         /* sheets, modals */
+  --rjc-radius-full: 999px;      /* pills, avatars */
+  --rjc-border-w: 1px;
+  --rjc-shadow-overlay: 0 1px 2px rgba(19,24,32,.06), 0 8px 24px rgba(19,24,32,.10); /* menus & modals only */
+
+  /* Spacing (4px base) */
+  --rjc-space-1: 4px;  --rjc-space-2: 8px;  --rjc-space-3: 12px; --rjc-space-4: 16px;
+  --rjc-space-5: 24px; --rjc-space-6: 32px; --rjc-space-7: 48px; --rjc-space-8: 64px;
+  --rjc-space-9: 96px;  /* website sections */
+
+  /* Grid */
+  --rjc-cols: 12; --rjc-gutter: 24px; --rjc-margin: 40px;   /* phone: 4 columns, 16px gutter, 20px margin */
+
+  /* Progress ring */
+  --rjc-ring-track: var(--rjc-surface-2);
+  --rjc-ring-ok: var(--rjc-success);
+  --rjc-ring-near: var(--rjc-warning);
+  --rjc-ring-over: var(--rjc-danger);
+}
+
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --rjc-primary: #E4EEF0; --rjc-on-primary: #16232A; --rjc-accent: #E98F6B;
+  --rjc-bg: #16232A; --rjc-surface: #1E2E36; --rjc-surface-2: #283B45; --rjc-border: #3D505A;
+  --rjc-text: #E4EEF0; --rjc-text-muted: #9FB2B9;
+  --rjc-success: #5BC48C; --rjc-warning: #E6A53A; --rjc-danger: #F59A92;
+  --rjc-tech: #E4EEF0; --rjc-heor: #6FADB4; --rjc-mrkt: #E98F6B;
+  --rjc-shadow-overlay: 0 8px 24px rgba(0,0,0,.45);
+  --rjc-tech-tint: #313D44; --rjc-heor-tint: #22353C; --rjc-mrkt-tint: #32383B; --rjc-success-tint: #1F3837; --rjc-warning-tint: #31342C; --rjc-danger-tint: #333238;
+}}
+:root[data-theme="dark"] {
+  --rjc-primary: #E4EEF0; --rjc-on-primary: #16232A; --rjc-accent: #E98F6B;
+  --rjc-bg: #16232A; --rjc-surface: #1E2E36; --rjc-surface-2: #283B45; --rjc-border: #3D505A;
+  --rjc-text: #E4EEF0; --rjc-text-muted: #9FB2B9;
+  --rjc-success: #5BC48C; --rjc-warning: #E6A53A; --rjc-danger: #F59A92;
+  --rjc-tech: #E4EEF0; --rjc-heor: #6FADB4; --rjc-mrkt: #E98F6B;
+  --rjc-shadow-overlay: 0 8px 24px rgba(0,0,0,.45);
+  --rjc-tech-tint: #313D44; --rjc-heor-tint: #22353C; --rjc-mrkt-tint: #32383B; --rjc-success-tint: #1F3837; --rjc-warning-tint: #31342C; --rjc-danger-tint: #333238;
+}
+
+/* Type scale — phone first, desktop at ≥ 900px */
+.rjc-page-title    { font: 700 24px/30px var(--rjc-font-display); letter-spacing: -0.025em; }
+.rjc-section-title { font: 700 17px/24px var(--rjc-font-display); }
+.rjc-body          { font: 400 15px/22px var(--rjc-font); }
+.rjc-label         { font: 400 12px/16px var(--rjc-font); letter-spacing: 0.01em; }
+.rjc-tag           { font: 700 11px/14px var(--rjc-font); letter-spacing: 0; }
+.rjc-number-lg     { font: 700 28px/32px var(--rjc-font); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.rjc-number        { font: 400 15px/22px var(--rjc-font); font-variant-numeric: tabular-nums; }
+@media (min-width: 900px) {
+  .rjc-page-title    { font-size: 32px; line-height: 40px; }
+  .rjc-section-title { font-size: 20px; line-height: 28px; }
+  .rjc-body          { font-size: 15px; line-height: 24px; }
+  .rjc-number-lg     { font-size: 36px; line-height: 40px; }
+  .rjc-number        { font-size: 14px; line-height: 20px; }
+}
+/* Website only */
+.rjc-display { font: 700 40px/44px var(--rjc-font-display); letter-spacing: var(--rjc-track-display); }
+.rjc-lead    { font: 400 17px/28px var(--rjc-font); }
+@media (min-width: 900px) { .rjc-display { font-size: 60px; line-height: 64px; } .rjc-lead { font-size: 19px; line-height: 30px; } }

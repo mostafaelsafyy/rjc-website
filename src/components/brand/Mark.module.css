@@ -1,0 +1,28 @@
+.heor {
+  fill: var(--piece-heor);
+}
+
+.tech {
+  fill: var(--piece-tech);
+}
+
+.marketing {
+  fill: var(--piece-marketing);
+}
+
+.dimmed {
+  fill: var(--piece-dimmed);
+}
+
+/* On a ground the system picks, one colour keeps the logo whole */
+@media (forced-colors: active) {
+  .heor,
+  .tech,
+  .marketing {
+    fill: CanvasText;
+  }
+
+  .dimmed {
+    fill: GrayText;
+  }
+}

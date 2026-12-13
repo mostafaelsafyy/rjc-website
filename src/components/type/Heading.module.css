@@ -1,0 +1,46 @@
+.heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+
+.line {
+  display: block;
+}
+
+.name {
+  font-size: var(--text-name);
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.giant {
+  font-size: var(--text-giant);
+  line-height: 0.96;
+  letter-spacing: -0.028em;
+}
+
+.headline {
+  font-size: var(--text-headline);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.title {
+  font-size: var(--text-title);
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.link {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.link:hover,
+.link:hover :global(.word) > span {
+  text-decoration: underline 0.08em;
+  text-underline-offset: 0.16em;
+}

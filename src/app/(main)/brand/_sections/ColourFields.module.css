@@ -1,0 +1,92 @@
+.fields {
+  display: grid;
+  position: relative;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  height: 176px;
+  border: 0;
+  padding: 16px var(--margin);
+  text-align: left;
+  cursor: pointer;
+  transition: padding 0.25s var(--ease);
+}
+
+.field:hover {
+  padding-top: 32px;
+}
+
+.field:focus-visible {
+  outline-offset: -8px;
+}
+
+.field[data-theme='main'] {
+  border-block: 1px solid var(--fg);
+}
+
+.use {
+  max-width: 34ch;
+  margin-top: 8px;
+}
+
+.code {
+  margin-top: auto;
+}
+
+.code strong {
+  display: block;
+  font: 700 20px / 28px var(--font-display);
+}
+
+@media (width >= 760px) {
+  .fields {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .field {
+    height: 320px;
+    padding: 24px;
+  }
+
+  .field:hover {
+    padding-top: 40px;
+  }
+
+  .field[data-theme='main'] {
+    grid-column: 1 / -1;
+    height: 240px;
+    border-bottom: 0;
+    padding-inline: var(--margin);
+  }
+
+  .use {
+    max-width: 26ch;
+    margin-top: 12px;
+  }
+}
+
+@media (width >= 1000px) {
+  /* Sand is the page, so it takes half. The departments share the rest */
+  .fields {
+    grid-template-columns: 6fr 2fr 2fr 2fr;
+  }
+
+  .field,
+  .field[data-theme='main'] {
+    height: auto;
+  }
+
+  .field[data-theme='main'] {
+    grid-column: auto;
+    border-bottom: 1px solid var(--fg);
+  }
+}
+
+/* These are the colours themselves, so they stay when the system picks its own */
+@media (forced-colors: active) {
+  .field {
+    forced-color-adjust: none;
+  }
+}

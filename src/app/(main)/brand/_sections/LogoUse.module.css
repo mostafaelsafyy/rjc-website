@@ -1,0 +1,125 @@
+.clearSpace,
+.onColour {
+  grid-column: 1 / -1;
+}
+
+.clearSpace {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  border: 1px solid currentColor;
+  padding: 24px;
+}
+
+.clearSpace svg {
+  width: min(100%, 600px);
+  height: auto;
+}
+
+.space {
+  fill: #d0dde1;
+}
+
+.logoArea {
+  fill: var(--bg);
+}
+
+.measure {
+  fill: #a3b8bf;
+  font: 700 42.855px var(--font-display);
+  text-anchor: middle;
+}
+
+.onColour > div {
+  display: grid;
+  align-items: center;
+  height: 128px;
+  padding-inline: 32px;
+}
+
+.onColour svg {
+  width: min(220px, 70%);
+  height: auto;
+}
+
+.example {
+  grid-column: span 2;
+  padding-top: 44px;
+}
+
+.marks {
+  display: flex;
+  gap: 20px;
+  align-items: flex-end;
+  height: 88px;
+  margin-bottom: 24px;
+}
+
+.marks > svg {
+  width: auto;
+  height: 100%;
+}
+
+/* On a narrow phone the app icon gives way, the small sizes stay true */
+.marks > img {
+  flex: none;
+}
+
+.marks > img:first-child {
+  flex: 0 1 auto;
+  min-width: 0;
+  height: auto;
+}
+
+.name {
+  font-weight: 700;
+}
+
+@media (width >= 760px) {
+  .clearSpace {
+    grid-column: 1 / span 8;
+    min-height: 480px;
+  }
+
+  .onColour {
+    display: grid;
+    grid-column: 9 / -1;
+    grid-template-rows: repeat(3, 1fr);
+  }
+
+  .onColour > div {
+    height: auto;
+  }
+
+  .example {
+    grid-column: span 3;
+  }
+}
+
+@media (width >= 1000px) {
+  .logo {
+    grid-template-rows: max-content 1fr max-content;
+  }
+
+  .clearSpace {
+    min-height: 0;
+  }
+
+  .clearSpace svg {
+    width: min(100%, 52svh, 600px);
+  }
+
+  .example {
+    padding-top: clamp(16px, 4svh, 40px);
+  }
+
+  .marks {
+    height: clamp(48px, 9svh, 88px);
+    margin-bottom: clamp(8px, 2svh, 20px);
+  }
+
+  .marks > img:first-child {
+    width: auto;
+    height: 100%;
+  }
+}

@@ -1,0 +1,213 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  height: var(--header);
+  border-bottom: 1px solid color-mix(in srgb, var(--fg) 24%, var(--bg));
+  background: var(--bg);
+}
+
+.header {
+  align-items: center;
+  height: 100%;
+}
+
+.logo {
+  grid-column: 1 / span 3;
+  justify-self: start;
+}
+
+.logo svg {
+  width: auto;
+  height: 26px;
+}
+
+.toggle {
+  display: flex;
+  grid-column: 4;
+  gap: 10px;
+  align-items: center;
+  justify-self: end;
+  border: 0;
+  background: none;
+  padding: 12px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.plus {
+  --size: 16px;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  font-weight: 700;
+}
+
+/* One small square in the department's own colour. Inside a department it is sand, like the logo */
+.swatch {
+  flex: none;
+  width: 0.5em;
+  height: 0.5em;
+  background: var(--fg);
+}
+
+.swatch[data-colour='heor'] {
+  background: var(--piece-heor);
+}
+
+.swatch[data-colour='tech'] {
+  background: var(--piece-tech);
+}
+
+.swatch[data-colour='marketing'] {
+  background: var(--piece-marketing);
+}
+
+@media (width < 760px) {
+  .nav {
+    position: fixed;
+    inset: var(--header) 0 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--bg);
+    padding: 8px var(--margin) 32px;
+    overflow-y: auto;
+    visibility: hidden;
+    clip-path: inset(0 0 100%);
+    transition:
+      clip-path var(--medium) var(--ease),
+      visibility 0s var(--medium);
+  }
+
+  .bar[data-open='true'] .nav {
+    visibility: visible;
+    clip-path: inset(0);
+    transition: clip-path var(--medium) var(--ease);
+  }
+
+  .link {
+    gap: 14px;
+    border-bottom: 1px solid currentColor;
+    padding-block: 18px 20px;
+    font: 700 40px / 1 var(--font-display);
+    letter-spacing: -0.03em;
+  }
+
+  .swatch {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Services has no square, but its name still lines up with the others */
+  .link:not(:has(.swatch)) {
+    padding-left: 28px;
+  }
+
+  .link[aria-current] {
+    border-bottom-width: 5px;
+  }
+
+  .call {
+    margin-top: auto;
+    background: var(--fg);
+    padding: 18px 20px;
+    color: var(--on-fg);
+    font: 700 20px / 24px var(--font-display);
+  }
+}
+
+@media (width >= 760px) {
+  .toggle {
+    display: none;
+  }
+
+  .nav {
+    display: flex;
+    grid-column: 5 / -1;
+    gap: 20px;
+    align-items: center;
+    height: 100%;
+    font-size: 15px;
+  }
+
+  .link {
+    position: relative;
+    gap: 8px;
+    height: 100%;
+  }
+
+  /* The bar under the page you are on. It sits on the header's own line */
+  .link::after {
+    content: '';
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 3px;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+  }
+
+  .link:hover::after,
+  .link[aria-current]::after {
+    transform: scaleX(1);
+  }
+
+  .call {
+    display: flex;
+    align-items: center;
+    height: 40px;
+    margin-left: auto;
+    background: var(--fg);
+    padding-inline: 16px;
+    white-space: nowrap;
+    color: var(--on-fg);
+    font-weight: 700;
+    transition: background-color var(--fast), color var(--fast);
+    box-shadow: inset 0 0 0 2px var(--fg);
+  }
+
+  .call:hover {
+    background: transparent;
+    color: var(--fg);
+  }
+}
+
+@media (width >= 1000px) {
+  .logo {
+    grid-column: 1 / span 4;
+  }
+
+  .logo svg {
+    height: 28px;
+  }
+
+  .nav {
+    grid-column: 7 / -1;
+    gap: clamp(18px, 2vw, 32px);
+  }
+}
+
+@media (forced-colors: active) {
+  .call {
+    border: 2px solid LinkText;
+  }
+
+  .link::after {
+    background: LinkText;
+  }
+
+  .swatch[data-colour] {
+    background: LinkText;
+  }
+}
+
+@media print {
+  .bar {
+    position: static;
+  }
+}

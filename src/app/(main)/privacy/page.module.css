@@ -1,0 +1,66 @@
+.title,
+.lead,
+.section,
+.updated {
+  grid-column: 1 / -1;
+}
+
+.lead {
+  padding-block: 32px 56px;
+  font-size: var(--text-lead);
+  line-height: 1.55;
+}
+
+.section {
+  border-top: 1px solid currentColor;
+  padding-block: var(--under-rule) 40px;
+}
+
+.section p {
+  max-width: 62ch;
+  margin-top: 12px;
+}
+
+@media (width >= 760px) {
+  .lead {
+    grid-column: 7 / -1;
+    padding-bottom: 72px;
+  }
+
+  .section {
+    grid-column: span 6;
+  }
+}
+
+/* Three columns, two rows: the whole notice on one screen. The date fills the sixth place */
+@media (width >= 1000px) {
+  .notice {
+    grid-template-rows: max-content auto auto;
+  }
+
+  .title {
+    grid-column: 1 / span 8;
+  }
+
+  .lead {
+    grid-column: 9 / -1;
+    align-self: end;
+    padding-block: 0 8px;
+  }
+
+  .section,
+  .updated {
+    grid-column: span 4;
+    margin-top: clamp(8px, 2.4svh, 40px);
+    padding-bottom: 0;
+  }
+
+  .section p {
+    margin-top: 4px;
+  }
+
+  .updated {
+    border-top: 1px solid currentColor;
+    padding-top: var(--under-rule);
+  }
+}

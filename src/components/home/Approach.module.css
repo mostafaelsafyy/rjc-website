@@ -1,0 +1,90 @@
+.approach {
+  row-gap: 48px;
+}
+
+.statement {
+  --rule: 3px;
+
+  grid-column: 1 / -1;
+  padding-top: 20px;
+}
+
+.text {
+  max-width: 40ch;
+  padding-top: 20px;
+}
+
+.label {
+  font-weight: 700;
+}
+
+/* The picture has the colour of the page, so it runs past the grid without an edge */
+.picture {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  margin-inline: calc(-1 * var(--margin));
+}
+
+.picture img {
+  width: 100%;
+  height: auto;
+}
+
+@media (width >= 760px) {
+  .statement:not(:first-child) {
+    grid-column: span 6;
+  }
+}
+
+/* The two small statements share their lines: title beside title, text beside text */
+@media (width >= 1000px) {
+  .approach {
+    grid-template-rows: 1fr max-content max-content;
+    row-gap: 0;
+  }
+
+  .statement:first-child {
+    grid-column: 1 / span 6;
+  }
+
+  .statement:first-child .title {
+    font-size: min(6.1cqw, 11.5svh);
+    white-space: nowrap;
+  }
+
+  .statement:first-child .text {
+    max-width: 46ch;
+    padding-top: clamp(14px, 3svh, 28px);
+    font-size: var(--text-lead);
+    line-height: 1.5;
+  }
+
+  .statement:not(:first-child) {
+    display: grid;
+    grid-template-rows: subgrid;
+    grid-row: 2 / span 2;
+    padding: clamp(10px, 2svh, 20px) 0 clamp(16px, 4svh, 44px);
+  }
+
+  .statement:not(:first-child) .title {
+    font-size: clamp(26px, min(2.5vw, 4.6svh), 42px);
+  }
+
+  .statement:not(:first-child) .text {
+    padding-top: clamp(8px, 1.8svh, 18px);
+  }
+
+  .picture {
+    position: relative;
+    grid-column: 7 / -1;
+    grid-row: 1;
+    margin: calc(-1 * var(--section)) calc(-1 * var(--margin)) 0 0;
+  }
+
+  .picture img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: contain;
+  }
+}

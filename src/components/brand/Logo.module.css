@@ -1,0 +1,6 @@
+.name {
+  fill: currentColor;
+  font: 700 42.855px var(--font-display);
+  letter-spacing: -0.025em;
+  word-spacing: -0.01em;
+}

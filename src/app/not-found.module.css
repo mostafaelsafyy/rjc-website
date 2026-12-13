@@ -1,0 +1,52 @@
+.message {
+  position: relative;
+  z-index: 1;
+  row-gap: 28px;
+  padding-top: var(--opening);
+  font-size: var(--text-lead);
+}
+
+.message > * {
+  grid-column: 1 / -1;
+}
+
+.picture {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 90% 50%;
+}
+
+@media (width >= 760px) {
+  .picture {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (width >= 1000px) {
+  .message {
+    align-content: center;
+    padding-block: var(--opening);
+  }
+
+  .message > * {
+    grid-column: 1 / span 6;
+  }
+
+  .picture img {
+    object-position: 90% 0;
+  }
+
+  .message + .picture {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+}

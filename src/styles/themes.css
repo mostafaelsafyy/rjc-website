@@ -1,0 +1,59 @@
+/* The colour rule: the page is sand. Enter a department and the whole page becomes that department's colour.
+   Components never name a colour. They use these roles, so the same component works on every page. */
+[data-theme] {
+  background: var(--bg);
+  color: var(--fg);
+  font-weight: var(--text-weight, 400);
+  print-color-adjust: exact;
+}
+
+[data-theme='main'] {
+  --bg: var(--sand);
+  --fg: var(--mirage);
+  --on-fg: var(--sand);
+
+  --piece-heor: var(--heor);
+  --piece-tech: var(--tech);
+  --piece-marketing: var(--marketing);
+  --piece-dimmed: var(--mist);
+}
+
+:is([data-theme='heor'], [data-theme='tech'], [data-theme='marketing']) {
+  --fg: var(--sand);
+  --on-fg: var(--mirage);
+
+  --piece-heor: var(--sand);
+  --piece-tech: var(--sand);
+  --piece-marketing: var(--sand);
+  --piece-dimmed: color-mix(in srgb, var(--sand) 22%, var(--bg));
+}
+
+[data-theme='heor'] {
+  --bg: var(--heor);
+}
+
+[data-theme='tech'] {
+  --bg: var(--tech);
+}
+
+[data-theme='marketing'] {
+  --bg: var(--marketing);
+  --text-weight: 700; /* sand on orange is always bold */
+}
+
+/* Carry the page colour past its edges, for browsers that bounce when you scroll */
+html {
+  background: var(--sand);
+}
+
+html:has(#page[data-theme='heor']) {
+  background: var(--heor);
+}
+
+html:has(#page[data-theme='tech']) {
+  background: var(--tech);
+}
+
+html:has(#page[data-theme='marketing']) {
+  background: var(--marketing);
+}

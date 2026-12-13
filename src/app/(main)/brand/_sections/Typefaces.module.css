@@ -1,0 +1,53 @@
+.alphabet,
+.faces {
+  grid-column: 1 / -1;
+}
+
+.alphabet p {
+  font-size: 11.5cqw;
+  line-height: 1;
+}
+
+.faces {
+  display: grid;
+  gap: 40px var(--gutter);
+  padding-top: 48px;
+}
+
+.faces p {
+  max-width: 44ch;
+  margin-top: 12px;
+}
+
+.regular {
+  font: 400 var(--text-title) / 1.1 var(--font-text);
+  letter-spacing: -0.02em;
+}
+
+@media (width >= 760px) {
+  .faces {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* The alphabet and the two faces stand side by side on the bottom */
+@media (width >= 1000px) {
+  .type {
+    grid-template-rows: max-content 1fr;
+    align-items: end;
+  }
+
+  .alphabet {
+    grid-column: 1 / span 8;
+  }
+
+  .alphabet p {
+    font-size: min(7cqw, 12svh);
+  }
+
+  .faces {
+    grid-column: 9 / -1;
+    grid-template-columns: 1fr;
+    padding-top: 0;
+  }
+}

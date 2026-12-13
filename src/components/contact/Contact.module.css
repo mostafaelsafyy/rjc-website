@@ -1,0 +1,137 @@
+.contact {
+  position: relative;
+  z-index: 1;
+  row-gap: 24px;
+  padding-top: var(--section);
+}
+
+.contact > * {
+  grid-column: 1 / -1;
+}
+
+.direct {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.email {
+  justify-self: start;
+  border-bottom: 2px solid;
+  font: 700 var(--text-title) / 1.2 var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.email:hover {
+  border-color: transparent;
+}
+
+.picture {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  overflow: clip;
+}
+
+.picture img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 92% 50%;
+}
+
+@media (760px <= width < 1000px) {
+  .picture {
+    aspect-ratio: 2;
+  }
+}
+
+/* Form */
+.label {
+  display: block;
+  font-weight: 700;
+}
+
+.input {
+  width: 100%;
+  margin-bottom: 24px;
+  padding: 8px 0 12px;
+  border: 0;
+  border-bottom: 3px solid currentColor;
+  background: transparent;
+  font: 700 var(--text-title) / 1.2 var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.input::placeholder {
+  color: currentColor;
+  opacity: 0.6;
+}
+
+/* Sand on orange needs all of its strength */
+:global([data-theme='marketing']) .input::placeholder {
+  opacity: 1;
+}
+
+.input:focus-visible {
+  outline-offset: 8px;
+}
+
+.trap {
+  display: none;
+}
+
+.status {
+  margin-top: 16px;
+}
+
+@media (width >= 760px) {
+  .contact > .form {
+    grid-column: 1 / span 6;
+  }
+}
+
+/* The picture fills the screen and the words stand on its empty side */
+@media (width >= 1000px) {
+  .contact {
+    align-content: center;
+    row-gap: clamp(12px, 3.2svh, 36px);
+    padding-block: clamp(16px, 4svh, 56px);
+  }
+
+  .contact > .title {
+    grid-column: 1 / span 8;
+  }
+
+  .contact > .form {
+    grid-column: 1 / span 6;
+  }
+
+  /* One line: the address, then the button */
+  .form form {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: var(--gutter);
+    align-items: end;
+  }
+
+  .form label,
+  .form [role='status'] {
+    grid-column: 1 / -1;
+  }
+
+  .input {
+    height: 52px;
+    margin-bottom: 0;
+  }
+
+  .status {
+    margin-top: 12px;
+  }
+
+  .screen > .picture {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+}

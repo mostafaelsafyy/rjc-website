@@ -1,0 +1,145 @@
+.words {
+  padding: var(--opening) var(--margin) 40px;
+}
+
+/* Where you are: the department this service belongs to */
+.back {
+  display: inline-block;
+  margin-bottom: 20px;
+  border-bottom: 2px solid;
+  font-weight: 700;
+}
+
+.back:hover {
+  border-color: transparent;
+}
+
+.words .name {
+  font-size: clamp(44px, 13cqw, 76px);
+  text-wrap: balance;
+}
+
+.text {
+  padding-top: 24px;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.text p {
+  max-width: 44ch;
+  margin-bottom: 28px;
+}
+
+.picture {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.picture img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.details {
+  row-gap: 64px;
+}
+
+.includes,
+.connected {
+  grid-column: 1 / -1;
+}
+
+.includes ul {
+  margin-top: 24px;
+}
+
+.includes li {
+  padding-block: 14px 16px;
+  font: 700 var(--text-title) / 1.1 var(--font-display);
+  letter-spacing: -0.025em;
+}
+
+.includes li:last-child {
+  border-bottom: 1px solid currentColor;
+}
+
+.connected > h2 {
+  margin-bottom: 24px;
+}
+
+@media (width >= 760px) {
+  .picture {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Words on the left half, the picture on the right half */
+@media (width >= 1000px) {
+  .opening {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: var(--gutter);
+    overflow: clip;
+  }
+
+  .words {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    padding: var(--opening) 0 var(--opening) max(var(--margin), (100vw - 1760px) / 2 + var(--margin));
+  }
+
+  /* Where you are stands at the top, what it is stands at the bottom */
+  .back {
+    align-self: start;
+    margin-bottom: auto;
+  }
+
+  .words .name {
+    font-size: min(12.6cqw, 11svh, 104px);
+  }
+
+  .text {
+    padding-top: clamp(16px, 3.4svh, 32px);
+  }
+
+  .picture {
+    aspect-ratio: auto;
+    overflow: clip;
+  }
+
+  .picture img {
+    position: absolute;
+    inset: 0;
+    object-fit: contain;
+  }
+
+  .text p {
+    margin-bottom: clamp(16px, 3.4svh, 28px);
+  }
+
+  .includes,
+  .connected {
+    display: flex;
+    flex-direction: column;
+    grid-column: span 6;
+  }
+
+  .includes > h2,
+  .connected > h2 {
+    margin-bottom: clamp(16px, 4svh, 40px);
+  }
+
+  .includes ul {
+    display: grid;
+    flex: 1;
+    grid-auto-rows: 1fr;
+    margin-top: 0;
+  }
+
+  .includes li {
+    padding-block: clamp(8px, 1.6svh, 16px);
+    font-size: clamp(22px, min(2.2vw, 4.2svh), 36px);
+  }
+}

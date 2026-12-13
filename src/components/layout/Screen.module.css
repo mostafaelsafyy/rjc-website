@@ -1,0 +1,40 @@
+.screen {
+  position: relative;
+  padding-top: var(--section);
+  background: var(--bg);
+}
+
+.screen:first-of-type {
+  padding-top: var(--opening);
+}
+
+.bleed,
+.bleed:first-of-type {
+  padding-block: 0;
+}
+
+@media (width >= 1000px) {
+  .screen {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--header));
+    padding-bottom: var(--section);
+  }
+
+  .bleed {
+    padding-block: 0;
+  }
+
+  .screen:last-of-type {
+    min-height: calc(100svh - var(--header) - var(--footer));
+  }
+
+  .screen > * {
+    flex: none;
+    width: 100%;
+  }
+
+  .screen > :first-child {
+    flex: 1 0 auto;
+  }
+}

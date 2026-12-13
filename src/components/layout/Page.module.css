@@ -1,0 +1,13 @@
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+
+.skip:focus {
+  top: 8px;
+  left: var(--margin);
+  z-index: 11;
+  padding: 8px;
+  background: var(--bg);
+  font-weight: 700;
+}

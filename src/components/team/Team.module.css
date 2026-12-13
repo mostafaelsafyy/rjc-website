@@ -1,0 +1,123 @@
+.title {
+  position: relative;
+  z-index: 1;
+}
+
+.machine {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  margin-top: 16px;
+}
+
+.machine > div,
+.machine img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.machine img {
+  object-fit: cover;
+  object-position: 50% 100%;
+}
+
+.piece {
+  display: none;
+}
+
+.role {
+  display: flex;
+  align-items: start;
+  padding-block: 14px 18px;
+  font: 700 32px / 1.1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+
+.role:last-child {
+  border-bottom: 1px solid currentColor;
+}
+
+@media (width >= 1000px) {
+  .machine {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+    margin: 0;
+  }
+
+  .machine img {
+    object-fit: contain;
+    object-position: 50% 50%;
+  }
+
+  .piece {
+    display: block;
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .piece[data-active='true'] {
+    opacity: 1;
+  }
+
+  .roles {
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+
+  .role {
+    padding-block: clamp(6px, 1.4svh, 14px) clamp(8px, 1.6svh, 16px);
+    font-size: clamp(22px, min(2.4vw, 4.3svh), 40px);
+  }
+
+  .name {
+    transition: transform var(--medium) var(--ease);
+  }
+
+  .role[data-active='true'] .name {
+    transform: translateX(1.1em);
+  }
+
+  /* The sign in front of the role you point at: a line, a square or a circle, like its department */
+  .name::before {
+    content: '';
+    position: absolute;
+    top: 0.27em;
+    left: -1.1em;
+    width: 0.62em;
+    height: 0.62em;
+    background: currentColor;
+    scale: 0;
+    transition: scale var(--medium) var(--ease);
+  }
+
+  .role[data-active='true'] .name::before {
+    scale: 1;
+  }
+
+  :global([data-theme='heor']) .name::before {
+    width: 0.16em;
+    left: -0.8em;
+  }
+
+  :global([data-theme='marketing']) .name::before {
+    border: 0.15em solid currentColor;
+    border-radius: 50%;
+    background: none;
+  }
+}
+
+/* When the screen arrives, every piece comes up once, in the order of the list */
+@media (width >= 1000px) and (prefers-reduced-motion: no-preference) {
+  .machine[data-seen] .piece {
+    animation: turn 0.5s calc(var(--i) * 0.25s + 0.95s);
+  }
+}
+
+@keyframes turn {
+  30%,
+  70% {
+    opacity: 1;
+  }
+}

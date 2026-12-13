@@ -1,0 +1,71 @@
+.sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  overflow: hidden;
+}
+
+/* What you carry through the door. data-holds says which department it is */
+.sheet > * {
+  position: absolute;
+  display: none;
+}
+
+.sheet[data-holds] .picture,
+.sheet[data-holds='heor'] .page[data-name='heor'],
+.sheet[data-holds='tech'] .page[data-name='tech'],
+.sheet[data-holds='marketing'] .page[data-name='marketing'] {
+  display: grid;
+}
+
+.picture {
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+}
+
+/* If the page takes its time, the logo stands in the header's place and its pieces take turns */
+.sheet > .waiting {
+  --piece-heor: var(--sand);
+  --piece-tech: var(--sand);
+  --piece-marketing: var(--sand);
+
+  inset: 0 0 auto;
+  align-content: center;
+  height: var(--header);
+}
+
+:global([data-waiting]) .sheet > .waiting {
+  display: grid;
+  animation: appear var(--medium) 0.25s backwards;
+}
+
+.waiting svg {
+  height: 26px;
+}
+
+@media (width >= 1000px) {
+  .waiting svg {
+    height: 28px;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+  }
+}
+
+/* The name at the same place as on the department page, see app/[department]/page.module.css */
+.sheet > .page {
+  inset: var(--header) 0 0;
+  align-content: end;
+  padding-block: var(--opening);
+  color: var(--sand);
+}
+
+.page > .name {
+  grid-column: 1 / -1;
+  padding-bottom: 0.14em;
+  transform-origin: 0 0;
+}

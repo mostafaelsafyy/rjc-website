@@ -1,0 +1,119 @@
+.opening {
+  overflow: clip;
+}
+
+.words {
+  position: relative;
+  z-index: 1;
+  padding-top: var(--opening);
+}
+
+.headline,
+.lead,
+.action {
+  grid-column: 1 / -1;
+}
+
+.lead {
+  padding-top: 24px;
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+.action {
+  padding-top: 28px;
+}
+
+.picture {
+  position: relative;
+  aspect-ratio: 1;
+}
+
+.picture > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.start,
+.end,
+.squareEnd {
+  display: none;
+}
+
+@media (width >= 760px) {
+  .headline,
+  .lead {
+    grid-column: 1 / span 8;
+  }
+
+  .picture {
+    aspect-ratio: 16 / 9;
+  }
+
+  .start {
+    display: block;
+  }
+
+  .squareStart {
+    display: none;
+  }
+}
+
+/* The film fills the screen. The words stand on its empty side */
+@media (width >= 1000px) {
+  .words {
+    grid-template-rows: max-content max-content 1fr;
+    padding-block: var(--opening);
+  }
+
+  /* The first thing you read, so it is bigger than any other headline */
+  .words .headline {
+    grid-column: 1 / span 6;
+    font-size: min(8.2cqw, 13.8svh);
+  }
+
+  .lead {
+    grid-column: 1 / span 5;
+    padding-top: clamp(16px, 3.5svh, 32px);
+  }
+
+  .action {
+    align-self: end;
+    padding-top: 12px;
+  }
+
+  .picture > * {
+    object-position: 50% 0;
+  }
+
+  .opening > .picture {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+}
+
+/* Without motion, show how the film ends: the whole logo */
+@media (prefers-reduced-motion: reduce) {
+  .start,
+  .squareStart {
+    display: none;
+  }
+
+  .squareEnd {
+    display: block;
+  }
+
+  @media (width >= 760px) {
+    .end {
+      display: block;
+    }
+
+    .squareEnd {
+      display: none;
+    }
+  }
+}

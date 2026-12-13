@@ -1,0 +1,34 @@
+.head {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  row-gap: 16px;
+  border-top: 3px solid currentColor;
+  padding-block: var(--under-rule) 40px;
+}
+
+.title,
+.text {
+  grid-column: 1 / -1;
+}
+
+.text {
+  font-size: var(--text-lead);
+  line-height: 1.5;
+}
+
+@media (width >= 760px) {
+  .title {
+    grid-column: 1 / span 8;
+  }
+
+  .text {
+    grid-column: 9 / -1;
+  }
+}
+
+@media (width >= 1000px) {
+  .head {
+    padding-bottom: clamp(16px, 4svh, 40px);
+  }
+}

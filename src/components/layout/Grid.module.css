@@ -1,0 +1,9 @@
+.grid {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  max-width: 1760px;
+  margin-inline: auto;
+  padding-inline: var(--margin);
+}
